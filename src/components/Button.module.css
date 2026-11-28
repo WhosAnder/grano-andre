@@ -1,0 +1,98 @@
+.button {
+  --bg: var(--cereza);
+  --bg-press: var(--cereza-press);
+  --fg: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: var(--t-md);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out),
+    opacity var(--dur-1);
+  user-select: none;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--bg-press);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled:not([data-loading]) {
+  opacity: 0.45;
+}
+
+.button[data-size='lg'] {
+  min-height: var(--tap-lg);
+  font-size: var(--t-lg);
+  padding: 0 var(--s-6);
+}
+
+.button[data-block] {
+  display: flex;
+  width: 100%;
+}
+
+.button[data-variant='ink'] {
+  --bg: var(--ink);
+  --bg-press: #000;
+  --fg: var(--paper);
+}
+
+.button[data-variant='success'] {
+  --bg: var(--hoja);
+  --bg-press: var(--hoja-press);
+  --fg: #fff;
+}
+
+.button[data-variant='quiet'] {
+  --bg: var(--paper-2);
+  --bg-press: var(--line);
+  --fg: var(--ink);
+}
+
+.button[data-variant='ghost'] {
+  --bg: transparent;
+  --bg-press: rgb(0 0 0 / 0.06);
+  --fg: inherit;
+  padding: 0 var(--s-3);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.button[data-loading] .label {
+  opacity: 0.85;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

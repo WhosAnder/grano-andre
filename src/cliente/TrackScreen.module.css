@@ -1,0 +1,318 @@
+.page {
+  --accent: var(--ink);
+  min-height: 100dvh;
+  background: var(--paper);
+  transition:
+    background var(--dur-3) var(--ease-out),
+    color var(--dur-3) var(--ease-out);
+}
+
+.page[data-status='preparando'] {
+  --accent: var(--crema);
+}
+
+/* Listo: toda la pantalla cambia de color. Se nota aunque el teléfono esté en la mesa. */
+.page[data-status='listo'] {
+  --accent: #fff;
+  background: var(--hoja);
+  color: #fff;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s-3) var(--s-4);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  padding-right: var(--s-3);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-7);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--s-4) var(--s-4) var(--s-9);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.number {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: var(--t-4xl);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+}
+
+.numberLabel {
+  font-family: var(--font-sans);
+  font-size: var(--t-xs);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.title {
+  font-size: var(--t-2xl);
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.page[data-status='listo'] .title {
+  font-size: var(--t-3xl);
+  animation: land var(--dur-3) var(--ease-spring);
+}
+
+.sub {
+  margin-top: var(--s-2);
+  max-width: 34ch;
+  font-size: var(--t-lg);
+  opacity: 0.8;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: var(--s-5);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.stepBar {
+  position: relative;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  overflow: hidden;
+}
+
+.step[data-state='done'] .stepBar {
+  background: currentColor;
+}
+
+.step[data-state='current'] .stepBar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 8px,
+    color-mix(in srgb, var(--accent) 70%, transparent) 8px 16px
+  );
+  background-size: 22.6px 22.6px;
+  animation: stripes 0.9s linear infinite;
+}
+
+.page[data-status='listo'] .step .stepBar,
+.page[data-status='listo'] .step .stepBar::after {
+  background: #fff;
+  animation: none;
+}
+
+.stepLabel {
+  font-size: var(--t-sm);
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.step[data-state='current'] .stepLabel,
+.step[data-state='done'] .stepLabel {
+  opacity: 1;
+}
+
+.offline {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: var(--s-2);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--cereza-soft);
+  color: var(--cereza-ink);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: var(--tap-lg);
+  margin-top: var(--s-4);
+  padding: 0 var(--s-6);
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: var(--t-lg);
+  text-decoration: none;
+}
+
+.linkButton[data-tone='light'] {
+  background: #fff;
+  color: var(--hoja-press);
+}
+
+/* Comanda */
+.receipt {
+  --zig: 10px;
+  padding: var(--s-5) var(--s-5) calc(var(--s-5) + var(--zig));
+  background: var(--card);
+  color: var(--ink);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  box-shadow: var(--shadow-1);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--zig)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--zig) * 2) var(--zig) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--zig)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--zig) * 2) var(--zig) repeat-x;
+}
+
+.receiptHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px dashed var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.receiptName {
+  font-family: var(--font-sans);
+  font-weight: 750;
+  font-size: var(--t-md);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.receiptLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) 0;
+}
+
+.receiptLines li {
+  display: grid;
+  grid-template-columns: 2.5ch 1fr;
+  gap: var(--s-2);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rQty {
+  font-family: var(--font-mono);
+}
+
+.rName {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.rNotes {
+  color: var(--ink-2);
+  font-weight: 450;
+  font-size: var(--t-sm);
+}
+
+.receiptFoot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--s-3);
+  border-top: 2px dashed var(--line);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.receiptFoot strong {
+  color: var(--ink);
+  font-size: var(--t-lg);
+}
+
+.sk {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--paper-2) 30%, #f6f1e8 50%, var(--paper-2) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes stripes {
+  to {
+    background-position: 22.6px 0;
+  }
+}
+
+@keyframes land {
+  from {
+    transform: translateY(12px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .header {
+    padding: var(--s-5) var(--s-7);
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: center;
+    gap: var(--s-9);
+    min-height: calc(100dvh - 96px);
+    padding: var(--s-6) var(--s-7) var(--s-9);
+  }
+
+  .number {
+    font-size: 7rem;
+  }
+
+  .title {
+    font-size: var(--t-3xl);
+  }
+
+  .page[data-status='listo'] .title {
+    font-size: 4rem;
+  }
+}

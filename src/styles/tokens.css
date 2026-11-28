@@ -1,0 +1,92 @@
+/*
+ * Grano — tokens de diseño.
+ * Paleta tomada de la cafetería: papel de comanda, tinta de espresso,
+ * y la cereza del café (el fruto rojo de donde sale el grano) como acento.
+ */
+:root {
+  /* Superficies claras (cliente) */
+  --paper: #f3ede3;
+  --paper-2: #e9e1d3;
+  --card: #fbf8f2;
+  --line: #ddd1bf;
+  --line-strong: #c9baa4;
+
+  /* Tinta */
+  --ink: #1f1813;
+  --ink-2: #5b5047;
+  --ink-3: #85786c;
+
+  /* Acento y estados */
+  --cereza: #d2402b;
+  --cereza-press: #b1311e;
+  --cereza-ink: #a92f1d;
+  --cereza-soft: #f6dcd3;
+  --crema: #e9a23b;
+  --crema-ink: #8a5a10;
+  --crema-soft: #fbe9c6;
+  --hoja: #2e7a4b;
+  --hoja-press: #23623b;
+  --hoja-soft: #d7eadb;
+  --marcador: #fff0a8;
+
+  /* Superficies oscuras (barra) */
+  --espresso: #18120f;
+  --espresso-2: #221a16;
+  --espresso-3: #30261f;
+  --espresso-line: #3d3129;
+  --on-espresso: #f3ede3;
+  --on-espresso-2: #b5a697;
+
+  /* Tipografía */
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --t-xs: 0.75rem;   /* 12 */
+  --t-sm: 0.875rem;  /* 14 */
+  --t-md: 1rem;      /* 16 */
+  --t-lg: 1.1875rem; /* 19 */
+  --t-xl: 1.5rem;    /* 24 */
+  --t-2xl: 2rem;     /* 32 */
+  --t-3xl: 2.75rem;  /* 44 */
+  --t-4xl: 4.5rem;   /* 72 */
+
+  /* Espaciado (base 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --tap: 44px;
+  --tap-lg: 56px;
+
+  --shadow-1: 0 1px 0 rgb(31 24 19 / 0.04), 0 2px 8px -2px rgb(31 24 19 / 0.08);
+  --shadow-2: 0 2px 4px rgb(31 24 19 / 0.06), 0 12px 32px -8px rgb(31 24 19 / 0.22);
+  --shadow-ticket: 0 1px 0 rgb(0 0 0 / 0.25), 0 10px 24px -10px rgb(0 0 0 / 0.6);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+
+  --focus: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+  }
+}

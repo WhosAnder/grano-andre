@@ -1,0 +1,271 @@
+.ticket {
+  --zig: 8px;
+  --band: transparent;
+  --ticket-bg: #f6f1e7;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: calc(var(--zig) + var(--s-4)) var(--s-4) var(--s-4);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--ticket-bg);
+  color: var(--ink);
+  /* Borde de comanda arrancada del rollo */
+  -webkit-mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--zig)) no-repeat,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--zig) * 2) var(--zig) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--zig)) no-repeat,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--zig) * 2) var(--zig) repeat-x;
+}
+
+/* Banda de urgencia: se lee a un metro sin leer números. */
+.ticket::before {
+  content: '';
+  position: absolute;
+  top: var(--zig);
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--band);
+  transition: background var(--dur-3);
+}
+
+.ticket[data-status='preparando'] {
+  --ticket-bg: #fbf1d9;
+}
+
+.ticket[data-urgency='warn'] {
+  --band: var(--crema);
+}
+
+.ticket[data-urgency='late'] {
+  --band: var(--cereza);
+}
+
+.ticket[data-new] {
+  animation: arrive 1.2s var(--ease-out) 2;
+}
+
+@keyframes arrive {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  30% {
+    box-shadow: inset 0 0 0 4px var(--crema);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.id {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  background: var(--paper-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-lg);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.ticket[data-urgency='warn'] .wait {
+  background: var(--crema);
+  color: var(--ink);
+}
+
+.ticket[data-urgency='late'] .wait {
+  background: var(--cereza);
+  color: #fff;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticket[data-status='preparando'] .state {
+  color: var(--crema-ink);
+}
+
+.steam {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crema);
+  animation: breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.5;
+  }
+}
+
+.units {
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+}
+
+.name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--t-lg);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  margin: var(--s-1) 0;
+  padding-top: var(--s-2);
+  border-top: 2px dashed var(--line);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: var(--tap);
+  padding: 6px 0;
+  border-radius: var(--r-sm);
+  text-align: left;
+}
+
+.item:focus-visible {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.qty {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-lg);
+  font-weight: 800;
+}
+
+/* Cantidades mayores a 1 resaltan: el error más común es hacer uno de menos. */
+.qty[data-many] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.itemName {
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.notes {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--marcador);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.out {
+  margin-top: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--cereza-soft);
+  color: var(--cereza-ink);
+  font-size: var(--t-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.item[aria-pressed='true'] .itemText,
+.item[aria-pressed='true'] .qty {
+  opacity: 0.4;
+}
+
+.item[aria-pressed='true'] .itemName {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.advance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--tap-lg);
+  margin-top: auto;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-lg);
+  font-weight: 800;
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    background var(--dur-1);
+}
+
+.advance:hover {
+  background: #000;
+}
+
+.advance:active {
+  transform: scale(0.97);
+}
+
+.advance[data-next='listo'] {
+  background: var(--hoja);
+  color: #fff;
+}
+
+.advance[data-next='listo']:hover {
+  background: var(--hoja-press);
+}
